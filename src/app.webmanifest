@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "Be... Brave?",
+  "short_name": "Be... Brave?",
+  "lang": "en-GB",
+  "description": "Survive the crypt against one to four computer opponents.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#13111a",
+  "background_color": "#13111a",
+  "icons": [{"src":"./icon.png","sizes":"184x184","type":"image/png"}]
+}

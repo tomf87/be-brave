@@ -1,0 +1,4 @@
+standalone/
+/dist/
+/.openai/
+.DS_Store

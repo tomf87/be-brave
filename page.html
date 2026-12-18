@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13111a">
+<meta name="description" content="Play Be... Brave? in the crypt with one to four computer opponents.">
+<title>Be... Brave?</title>
+@@HEAD@@
+<style>@@CSS@@</style>
+</head>
+<body class="entrance preview">
+<main id="app">
+  <div class="lobby">
+    <div class="cover" id="cover">
+      <img class="landscape" width="2144" height="1206" alt="" src="@@LANDSCAPE@@">
+      <img class="wordmark" width="919" height="564" alt="Be... Brave?" src="@@WORDMARK@@">
+    </div>
+    <section class="preferences opening">
+      <h1>Play the game</h1>
+      <p id="launchMessage">This preview can show the cover. To play, open the game in a browser that runs JavaScript.</p>
+      <a class="primary big launch" href="@@URL@@">Play in Safari</a>
+      <p class="copyable">@@URL@@</p>
+      <h2>Play offline on iPhone or iPad</h2>
+      <p>In Safari, choose <strong>Share</strong>, then <strong>Add to Home Screen</strong>. Turn on <strong>Open as Web App</strong> and tap <strong>Add</strong>. Launch the icon while online and wait for <strong>Ready offline</strong>.</p>
+      <p>To use this file directly, open it in a local HTML viewer that supports JavaScript. On a computer, open it in your browser.</p>
+    </section>
+  </div>
+</main>
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<script>
+(function () {
+'use strict';
+const releaseMode = '@@MODE@@';
+const playURL = '@@URL@@';
+const A = @@ASSETS@@;
+@@SCRIPT@@
+})();
+</script>
+</body>
+</html>
