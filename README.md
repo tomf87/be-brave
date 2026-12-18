@@ -1,17 +1,17 @@
 # Be... Brave?
 
-A private digital tabletop adaptation of the supplied Furtherworld print-and-play game for one person and one to four computer opponents. Original game, card faces, board, token illustrations, logo and rulebook © 2025 Furtherworld. The computer strategies and interface are specific to this implementation.
+A digital tabletop adaptation of the supplied Furtherworld print-and-play game for one person and one to four computer opponents. Original game, card faces, board, token illustrations, logo and rulebook © 2025 Furtherworld. The computer strategies and interface are specific to this implementation.
 
 ## Run the game
 
-**On a computer**, open `be-brave.html` in a modern browser. It contains the game, AI opponents, artwork, type and rules. You can move it to another folder or computer and play without a server or internet connection.
+**On a computer**, open [the online game](https://tomf87.github.io/be-brave/) or use the built `standalone/be-brave.html` file in a modern browser. It contains the game, AI opponents, artwork, type and rules. You can move it to another folder or computer and play without a server or internet connection.
 
 **On an iPhone or iPad**, the Files preview can show the cover and opening instructions. The game itself needs JavaScript. There are two ways to play.
 
-- Open [the private game](https://be-brave-crypt-table.pluckylute128.chatgpt.site) in Safari while online. Sign in if prompted. Choose **Share** → **Add to Home Screen**, turn on **Open as Web App** and tap **Add**. Open the new icon while connected and wait for **Ready offline**. On subsequent launches without a connection the game shows **Playing offline**. If the game only shows **Offline play**, the browser has not confirmed installation. Keep a copy of the standalone file as a backup.
+- Open [the game](https://tomf87.github.io/be-brave/) in Safari while online. Choose **Share** → **Add to Home Screen**, turn on **Open as Web App** and tap **Add**. Open the new icon while connected and wait for **Ready offline**. On subsequent launches without a connection the game shows **Playing offline**. If the game only shows **Offline play**, the browser has not confirmed installation. Keep a copy of the standalone file as a backup.
 - To play from a downloaded file, share the HTML from Files to a local HTML viewer that supports JavaScript. The standalone game can run with storage blocked. In that case, keep the viewer open until the end of your game.
 
-Use the same browser, viewer or Home Screen icon to resume a game. Saved games are local to that particular copy. Clearing website data can remove both the installed game and saved progress.
+Use the same browser, viewer or Home Screen icon to resume a game. Saved games are local to that particular copy. Saves from another web address stay at the original address. Clearing website data can remove both the installed game and saved progress.
 
 ## Build
 
@@ -22,6 +22,24 @@ node build.js
 ```
 
 The build writes the single-file edition to `standalone/be-brave.html` and a separate web edition to `dist/`. Serve the contents of `dist/` together over HTTPS or on localhost for installation. For a different deployment, set `playURL` in `build.js` before building. The installed worker tries the live game first. Only a failed network request for the start page loads its built-in copy. It stores no sign-in responses, player information or login details.
+
+## GitHub Pages
+
+Keep this repository private. In **Settings → Pages**, select **Deploy from a branch** and publish the root of `gh-pages`. The site is public. The playable game includes the client-side code, illustrations and rules. Keep development files, original documents and private data out of the deployment.
+
+To update the site after running the verification steps below, copy just the five generated files to a clean checkout of the publishing branch. Run these commands from the source directory.
+
+```sh
+git fetch origin gh-pages
+git worktree add --detach ../be-brave-pages origin/gh-pages
+cp dist/.nojekyll dist/index.html dist/app.webmanifest dist/icon.png dist/be-brave-sw.js ../be-brave-pages/
+git -C ../be-brave-pages add .nojekyll index.html app.webmanifest icon.png be-brave-sw.js
+git -C ../be-brave-pages commit -m "Update the playable game"
+git -C ../be-brave-pages push origin HEAD:gh-pages
+git worktree remove ../be-brave-pages
+```
+
+Check the Pages deployment in Actions. Open the published URL, wait for **Ready offline**, then reopen the game offline and check that you can resume a saved game.
 
 ## Playing
 

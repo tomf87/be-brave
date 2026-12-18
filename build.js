@@ -6,7 +6,8 @@ const write=(p,body)=>{
   fs.mkdirSync(path.dirname(destination),{recursive:true});
   fs.writeFileSync(destination,body);
 };
-const playURL='https://be-brave-crypt-table.pluckylute128.chatgpt.site';
+// The standalone edition also needs a full address for its Safari link.
+const playURL='https://tomf87.github.io/be-brave/';
 const order=['cards','board','game','effects','ai','art','help','view','offline','controller'];
 const script=order.map(file=>'// '+file+'.js\n'+read('src/'+file+'.js')).join('\n');
 const assets={};
@@ -29,6 +30,7 @@ function build(mode){
 }
 // The local file contains no worker, external script, image, stylesheet or font.
 write('standalone/be-brave.html',build('file'));
+write('dist/.nojekyll','');
 write('dist/index.html',build('web'));
 write('dist/icon.png',fs.readFileSync(path.join(root,'assets/icon.png')));
 write('dist/app.webmanifest',read('src/app.webmanifest'));

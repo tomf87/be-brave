@@ -9,8 +9,12 @@ const vectors=['landscape','title'].map(name=>{
   assert(xml.includes('<path '));
   return 'data:image/svg+xml;base64,'+Buffer.from(xml).toString('base64');
 });
-const addresses=['https://game.example/','https://game.example/crypt/'];
+const pagesURL='https://tomf87.github.io/be-brave/';
+const addresses=['https://game.example/','https://game.example/crypt/',pagesURL];
 function checkGame(html,mode){
+  assert(html.includes('href="'+pagesURL+'"'));
+  assert(html.includes("const playURL = '"+pagesURL+"'"));
+  assert(!html.includes('.chatgpt.site'));
   for(const vector of vectors){
     assert(html.includes('src="'+vector+'"'));
     assert.equal(html.indexOf(vector),html.lastIndexOf(vector));
@@ -63,7 +67,7 @@ async function testWorker(base,game){
     checkGame(html,'cached');
     assert(html===game.replace("const releaseMode = 'file'","const releaseMode = 'cached'"));
   }
-  for(const url of [base+'?auth=test',base+'signin-with-chatgpt',base+'other',base+'icon.png','https://another.example/']){
+  for(const url of [base+'?auth=test',new URL('../',base).href+'unrelated/',base+'other',base+'icon.png','https://another.example/']){
     assert.equal(get(url),undefined);
   }
   assert.equal(get(base,'cors'),undefined);
@@ -75,7 +79,10 @@ async function testWorker(base,game){
   const game=read('standalone/be-brave.html');
   checkGame(game,'file');
   checkGame(read('dist/index.html'),'web');
-  assert.equal(JSON.parse(read('dist/app.webmanifest')).start_url,'./');
+  const manifest=JSON.parse(read('dist/app.webmanifest'));
+  for(const key of ['id','start_url','scope'])assert.equal(new URL(manifest[key],pagesURL).href,pagesURL);
+  assert.equal(new URL(manifest.icons[0].src,pagesURL).href,pagesURL+'icon.png');
+  assert.equal(read('dist/.nojekyll'),'');
   for(const scope of addresses)await testWorker(scope,game);
   console.log('Passed cover, standalone assets, offline launch, installation status, scope and server response checks.');
 })().catch(error=>{console.error(error.message.slice(0,300),error.stack.split('\n').filter(x=>x.includes('offline.js')).slice(-4));process.exitCode=1});
